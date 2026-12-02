@@ -1,0 +1,91 @@
+/* ---------- Acabamento visual do atendimento ---------- */
+.chat-panel[hidden] { display: none; }
+.chat-panel {
+  border: 1px solid rgba(173, 145, 96, .32);
+  border-radius: 20px;
+  box-shadow: 0 24px 72px rgba(32, 32, 25, .24), 0 2px 8px rgba(32, 32, 25, .08);
+}
+
+/* Cabeçalho verde oliva e assinatura dourada, em linha com o site. */
+.chat-head {
+  position: relative;
+  padding: 17px 15px;
+  background: linear-gradient(125deg, #34382e, #4a4c3d);
+}
+.chat-head::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c3a978, transparent);
+  content: "";
+}
+.chat-avatar {
+  border: 1px solid #d1bd94;
+  background: #f8f6f1;
+  font-family: Georgia, serif;
+}
+.chat-head-copy strong { font-size: 17px; letter-spacing: .15px; }
+.chat-presence { color: #e8e3d7; font-size: 11px; }
+
+/* Mensagens mais arejadas; o visitante usa um tom de linho, não um bloco escuro. */
+.chat-log { min-height: 0; gap: 12px; padding: 20px 16px; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; background: #f5f2ec; }
+.chat-message { max-width: 86%; padding: 12px 14px; font-size: 13px; line-height: 1.6; }
+.chat-message.bot { border: 1px solid #ebe6dc; background: #fffefa; }
+.chat-message.user { border: 1px solid #e2d7bf; background: #eee8dc; color: #34342e; }
+.chat-message.user time { color: #777164; }
+
+/* Opções com tratamento de botão, sem excesso de cartões ou decoração. */
+.chat-options { gap: 8px; margin-left: 34px; }
+.chat-option {
+  min-height: 44px;
+  padding: 10px 13px;
+  border-color: #e0d8c9;
+  background: #fffefa;
+  box-shadow: 0 1px 2px rgba(32, 32, 25, .035);
+  font-size: 12px !important;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.chat-option::after { content: "›"; color: #ad9160; }
+.chat-option:hover { border-color: #ad9160; background: #f5f0e6; transform: translateY(-1px); }
+.chat-typing i { animation: chat-typing-bounce .68s ease-in-out infinite !important; }
+.chat-typing i:nth-child(2) { animation-delay: .12s !important; }
+.chat-typing i:nth-child(3) { animation-delay: .24s !important; }
+@keyframes chat-typing-bounce {
+  0%, 60%, 100% { opacity: .4; transform: translateY(1px); }
+  30% { opacity: 1; transform: translateY(-5px); }
+}
+.chat-option:focus-visible,
+.chat-actions button:focus-visible,
+.chat-launcher:focus-visible,
+.chat-send:focus-visible { outline: 2px solid #c3a978; outline-offset: 3px; }
+
+/* Resumo do pedido com hierarquia nítida e leitura fácil no celular. */
+.chat-card { padding: 15px; }
+.chat-card-title { font-size: 17px; }
+.chat-card-tag { background: #f0e8d8; color: #665432; letter-spacing: .35px; }
+.chat-card-fields { gap: 6px 12px; font-size: 11px; }
+.chat-form { padding: 12px; background: #fffefa; }
+.chat-form > .chat-input {
+  width: calc(100% - 54px);
+  height: 46px;
+  border-color: #ded8cc;
+  border-radius: 12px;
+  font: 13px 'DM Sans', Arial, sans-serif;
+}
+.chat-send { width: 46px; height: 46px; background: #414437; }
+.chat-launcher { background: #414437; }
+.chat-launcher > span:first-child { color: #d7c19a; }
+.chat-hint { border: 1px solid #ebe4d6; font-size: 12px; }
+
+@media (max-width: 639px) {
+  .chat-panel { border-radius: 0; }
+  .chat-log { padding: 18px 14px; }
+  .chat-message { max-width: 91%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel, .chat-option, .chat-launcher { animation: none; transition: none; }
+  .chat-log { scroll-behavior: auto; }
+}
